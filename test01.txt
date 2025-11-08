@@ -7,3 +7,7 @@ git log [后缀]，其中后缀包括
 --pretty=oneline 将提交信息显示为一行；pretty太美了
 --abbrev-commit 使得输出的commitID更加的简短
 --graph 以图表的形式表示
+3.clear 可以清除命令行
+4.下面介绍一下 版本回退
+git reset --hard ID
+值得注意的是，使用reset之后，git log会重新截断；此时就要使用git reflog,查看过去所有指令
