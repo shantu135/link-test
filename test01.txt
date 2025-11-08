@@ -1,0 +1,1 @@
+1.根据b站上学习的第一个视频，掌握了git init add . status log 还有最重要的 git commit -m"",输入时要注意加-m
