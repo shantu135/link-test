@@ -1,1 +1,9 @@
 1.根据b站上学习的第一个视频，掌握了git init add . status log 还有最重要的 git commit -m"",输入时要注意加-m
+2.关于git log的进阶使用：
+本来的git log可以将修改的作者 时间 以及message全部显示，格式比较宽泛，不利于展示；当多人协同作业的时候，没办法清晰的查明流程
+因此，设计者开发出了进阶命令，具体如下：
+git log [后缀]，其中后缀包括
+--all 显示所有分支
+--pretty=oneline 将提交信息显示为一行；pretty太美了
+--abbrev-commit 使得输出的commitID更加的简短
+--graph 以图表的形式表示
