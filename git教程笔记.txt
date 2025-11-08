@@ -32,3 +32,49 @@ git reset --hard ID
 7.分支简介
 为了多人协同管理，搭建分支系统
 git branch 获取所有分支信息
+目前对于分支的理解是：在创建所有新分支之前，系统处于所有分支的叠加态；当你创建一个分支的时候，git会拷贝当前分支的所有记录，并创建新的分支。用目录树的观点很好理解。
+git branch name,you can create a new branch
+git chechout name,you can change your branch to your ideal one
+on the basis of this,if you use git log,you will find a icon like HEAD->,do not worry.
+懒人做法：git checkout -b name创建一个不存在的分支并且直接切换过去，-b,-是指令集中的元素；b是both
+git merge name,分支合并，合并之前要先切换到master上来然后就能把name合并到master上去，这里似乎可以解释上面的对于分支的解释，就是关于为什么先拷贝再创建新的分支。
+
+想到一个问题，如果在新分支上改变原文件内容，再次合并会发生什么？
+另外，如果合并之后再次用reset又会如何？
+
+git branch -d name ,delete with detailed check
+git branch -D name,delete without check
+
+好了，现在回答问题，如何解决冲突，就是针对上面的第一个问题
+git不愧是git，作为一个工具，会将所有冲突矛盾地摆在你的面前，你自己修改即可；从中，可以看出一些端倪，git在执行合并操作的时候，似乎是逐字逐句检查每个文件的。（tips:只有当你修改的是同一文件的同一行的时候，才会声明冲突；如果不是，git将自动合并--；从中可以体会到外国人对于这种标准化信息化的严谨态度，少了中国人的这种适量少许；确实，电路要想跑通，不就得这么干么？）
+
+开发中分支使用原则和流程---------------------------------------
+----master（生产）分支,线上主分支，中小规模项目作为线上（不是在互联网上，是在机房服务器上）运行的主分支，好办，就是发布用的分支
+----develop(开发)分支，不如直接叫发展=开发展示分支，有点贴切，就是你的不同开发项目最后都先merge到develop分支上去，统一到master
+----feature实际工作使用的分支，做完merge之后可以DELETE
+----hotfix分支，BUG修复，需要注意的是，要merge到master，此外要merge到develop上去。前者确保用户不会出错，后者确保后端的开发能够顺利进行
+
+tip 合并时的快进模式，之前提到的逐字逐句是对的，但是也会浪费系统资源，当develop比master多一个版本时，git会自动判定，启动快照，省略之前的判定，在master上更新一次提交
+
+----------------------------------------------------------------------------------------------------------------------------------------------------
+
+git远程仓库篇（GitHub 码云（gitee） gitlab(需要自己部署，企业会用，安全！！！)）
+8.先在本地获得ssh码，然后在github中配置ssh密钥，这个实际上就是在告诉GitHub哪些用户可以修改远程仓库中的文件
+9.在本地告诉git，你所管理的这个仓库对应哪个本地仓库，
+----使用 git remote add origin address
+意思是，我要添加一个远程仓库，地址是address，名字是origin（这里的origin代表的是远程仓库，并不是分支，当你首次git push的时候，会在远端创建一个相同名称的路径）
+10.git remote 查看是否成功添加远程仓库
+11.同步代码
+----git push origin master(git你推给origin，从master)
+----更加完整的写法是 git push origin（远程仓库名）master（本地分支名） : master(远程分支名)
+事实上，这样还不是非常好，万一又出现了冲突，这时候就要使用 -f 强制更新命令
+--set-upstream,推送到远端同时建立联系
+当前分支已经和远程分支建立联系，直接使用git push 即可
+git branch -vv查看本地和远程的绑定关系
+
+12.克隆
+桌面bash     git clone 仓库地址 （可有可无的本地文件名称）显然，不会很频繁
+13.抓取 git fetch remotename branchname
+把远程仓库中的某分支里的更新都抓取到本地，但是不会进行合并（有意思的是本地文件不会变，因为HEAD指向并没有改变，但是git给你在本地创建了向未来更新的快照（我感觉像是分支啊，但是这个分支的名字叫什么？叫origin/master，对对对！就是这个），当你merge的时候，用的是git merge origin/master啊，哈哈哈懂了懂了）
+如果不指定名称，抓取当前？分支
+14.拉取 把fetch换成pull剩下不变，等于抓取完成之后再次进行merge
